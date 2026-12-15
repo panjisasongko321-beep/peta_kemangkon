@@ -3385,296 +3385,44 @@
         }
 
         function style_data_petaPoint_27_0(feature) {
-            switch(String(feature.properties['Point'])) {
-                case 'BalaiDesa':
-                    return {
+            var categoryIcons = {
+                'BalaiDesa': { url: 'legend/data_petaPoint_27_BalaiDesa0.png', size: 19.0 },
+                'Masjid': { url: 'legend/data_petaPoint_27_Masjid1.png', size: 19.0 },
+                'MIM 1 Karangtengah': { url: 'legend/data_petaPoint_27_MIM1Karangtengah2.png', size: 25.08 },
+                'Pemakaman': { url: 'legend/data_petaPoint_27_Pemakaman3.png', size: 19.0 },
+                'Puskesmas': { url: 'legend/data_petaPoint_27_Puskesmas4.png', size: 22.8 },
+                'SDN 1 Karangtengah': { url: 'legend/data_petaPoint_27_SDN1Karangtengah5.png', size: 25.08 },
+                'SMP 8 Kemangkon': { url: 'legend/data_petaPoint_27_SMP8Kemangkon6.png', size: 25.08 },
+                'Toko': { url: 'legend/data_petaPoint_27_Toko7.png', size: 19.0 },
+                'Rumah_RT': { url: 'legend/data_petaPoint_27_RumahRT8.png', size: 19.0 },
+                'Rumah_RW': { url: 'legend/data_petaPoint_27_RumahRW9.png', size: 19.0 },
+                'RumahSaya': { url: 'legend/data_petaPoint_27_RumahSaya10.png', size: 22.8 },
+                'Mushola': { url: 'legend/data_petaPoint_27_Mushola11.png', size: 19.0 },
+                'Bakul Kopi': { url: 'legend/data_petaPoint_27_BakulKopi12.png', size: 19.0 },
+                'Konter': { url: 'legend/data_petaPoint_27_Konter13.png', size: 19.0 },
+                'Masjid Darussalam': { url: 'legend/data_petaPoint_27_MasjidDarussalam14.png', size: 19.0 },
+                'MIM 2 Karangtengah': { url: 'legend/data_petaPoint_27_MIM2Karangtengah15.png', size: 19.0 },
+                'Rumah Agen Gas LPG': { url: 'legend/data_petaPoint_27_RumahAgenGasLPG16.png', size: 19.0 },
+                'Rumah Pak Fajar': { url: 'legend/data_petaPoint_27_RumahPakFajar17.png', size: 19.0 },
+                'Rumah Pak Haryono': { url: 'legend/data_petaPoint_27_RumahPakHaryono18.png', size: 19.0 },
+                'Selipan Padi': { url: 'legend/data_petaPoint_27_SelipanPadi19.png', size: 19.76 },
+                'Lapangan': { url: 'legend/data_petaPoint_27_Lapangan20.png', size: 19.0 },
+                'Sekolah': { url: 'legend/data_petaPoint_27_Sekolah21.png', size: 19.0 },
+                'Selipan padi': { url: 'legend/data_petaPoint_27_Selipanpadi22.png', size: 19.0 },
+                'Warung Makan': { url: 'legend/data_petaPoint_27_WarungMakan23.png', size: 19.0 }
+            };
+            var pointKey = String(feature.properties['Point']);
+            var iconConfig = categoryIcons[pointKey] || { url: 'markers/data_petaPoint_27.svg', size: 19.0 };
+            return {
                 pane: 'pane_data_petaPoint_27',
-        rotationAngle: 0.0,
-        rotationOrigin: 'center center',
-        icon: L.icon({
-            iconUrl: 'markers/data_petaPoint_27.svg',
-            iconSize: [19.0, 19.0]
-        }),
-                interactive: true,
-            }
-                    break;
-                case 'Masjid':
-                    return {
-                pane: 'pane_data_petaPoint_27',
-        rotationAngle: 0.0,
-        rotationOrigin: 'center center',
-        icon: L.icon({
-            iconUrl: 'markers/data_petaPoint_27.svg',
-            iconSize: [19.0, 19.0]
-        }),
-                interactive: true,
-            }
-                    break;
-                case 'MIM 1 Karangtengah':
-                    return {
-                pane: 'pane_data_petaPoint_27',
-        rotationAngle: 0.0,
-        rotationOrigin: 'center center',
-        icon: L.icon({
-            iconUrl: 'markers/data_petaPoint_27.svg',
-            iconSize: [25.08, 25.08]
-        }),
-                interactive: true,
-            }
-                    break;
-                case 'Pemakaman':
-                    return {
-                pane: 'pane_data_petaPoint_27',
-        rotationAngle: 0.0,
-        rotationOrigin: 'center center',
-        icon: L.icon({
-            iconUrl: 'markers/data_petaPoint_27.svg',
-            iconSize: [19.0, 19.0]
-        }),
-                interactive: true,
-            }
-                    break;
-                case 'Puskesmas':
-                    return {
-                pane: 'pane_data_petaPoint_27',
-        rotationAngle: 0.0,
-        rotationOrigin: 'center center',
-        icon: L.icon({
-            iconUrl: 'markers/data_petaPoint_27.svg',
-            iconSize: [22.799999999999997, 22.799999999999997]
-        }),
-                interactive: true,
-            }
-                    break;
-                case 'SDN 1 Karangtengah':
-                    return {
-                pane: 'pane_data_petaPoint_27',
-        rotationAngle: 0.0,
-        rotationOrigin: 'center center',
-        icon: L.icon({
-            iconUrl: 'markers/data_petaPoint_27.svg',
-            iconSize: [25.08, 25.08]
-        }),
-                interactive: true,
-            }
-                    break;
-                case 'SMP 8 Kemangkon':
-                    return {
-                pane: 'pane_data_petaPoint_27',
-        rotationAngle: 0.0,
-        rotationOrigin: 'center center',
-        icon: L.icon({
-            iconUrl: 'markers/data_petaPoint_27.svg',
-            iconSize: [25.08, 25.08]
-        }),
-                interactive: true,
-            }
-                    break;
-                case 'Toko':
-                    return {
-                pane: 'pane_data_petaPoint_27',
-        rotationAngle: 0.0,
-        rotationOrigin: 'center center',
-        icon: L.icon({
-            iconUrl: 'markers/data_petaPoint_27.svg',
-            iconSize: [19.0, 19.0]
-        }),
-                interactive: true,
-            }
-                    break;
-                case 'Rumah_RT':
-                    return {
-                pane: 'pane_data_petaPoint_27',
-        rotationAngle: 0.0,
-        rotationOrigin: 'center center',
-        icon: L.icon({
-            iconUrl: 'markers/data_petaPoint_27.svg',
-            iconSize: [19.0, 19.0]
-        }),
-                interactive: true,
-            }
-                    break;
-                case 'Rumah_RW':
-                    return {
-                pane: 'pane_data_petaPoint_27',
-        rotationAngle: 0.0,
-        rotationOrigin: 'center center',
-        icon: L.icon({
-            iconUrl: 'markers/data_petaPoint_27.svg',
-            iconSize: [19.0, 19.0]
-        }),
-                interactive: true,
-            }
-                    break;
-                case 'RumahSaya':
-                    return {
-                pane: 'pane_data_petaPoint_27',
-        rotationAngle: 0.0,
-        rotationOrigin: 'center center',
-        icon: L.icon({
-            iconUrl: 'markers/data_petaPoint_27.svg',
-            iconSize: [22.799999999999997, 22.799999999999997]
-        }),
-                interactive: true,
-            }
-                    break;
-                case 'Mushola':
-                    return {
-                pane: 'pane_data_petaPoint_27',
-        rotationAngle: 0.0,
-        rotationOrigin: 'center center',
-        icon: L.icon({
-            iconUrl: 'markers/data_petaPoint_27.svg',
-            iconSize: [19.0, 19.0]
-        }),
-                interactive: true,
-            }
-                    break;
-                case 'Bakul Kopi':
-                    return {
-                pane: 'pane_data_petaPoint_27',
-        rotationAngle: 0.0,
-        rotationOrigin: 'center center',
-        icon: L.icon({
-            iconUrl: 'markers/data_petaPoint_27.svg',
-            iconSize: [19.0, 19.0]
-        }),
-                interactive: true,
-            }
-                    break;
-                case 'Konter':
-                    return {
-                pane: 'pane_data_petaPoint_27',
-        rotationAngle: 0.0,
-        rotationOrigin: 'center center',
-        icon: L.icon({
-            iconUrl: 'markers/data_petaPoint_27.svg',
-            iconSize: [19.0, 19.0]
-        }),
-                interactive: true,
-            }
-                    break;
-                case 'Masjid Darussalam':
-                    return {
-                pane: 'pane_data_petaPoint_27',
-        rotationAngle: 0.0,
-        rotationOrigin: 'center center',
-        icon: L.icon({
-            iconUrl: 'markers/data_petaPoint_27.svg',
-            iconSize: [19.0, 19.0]
-        }),
-                interactive: true,
-            }
-                    break;
-                case 'MIM 2 Karangtengah':
-                    return {
-                pane: 'pane_data_petaPoint_27',
-        rotationAngle: 0.0,
-        rotationOrigin: 'center center',
-        icon: L.icon({
-            iconUrl: 'markers/data_petaPoint_27.svg',
-            iconSize: [19.0, 19.0]
-        }),
-                interactive: true,
-            }
-                    break;
-                case 'Rumah Agen Gas LPG':
-                    return {
-                pane: 'pane_data_petaPoint_27',
-        rotationAngle: 0.0,
-        rotationOrigin: 'center center',
-        icon: L.icon({
-            iconUrl: 'markers/data_petaPoint_27.svg',
-            iconSize: [19.0, 19.0]
-        }),
-                interactive: true,
-            }
-                    break;
-                case 'Rumah Pak Fajar':
-                    return {
-                pane: 'pane_data_petaPoint_27',
-        rotationAngle: 0.0,
-        rotationOrigin: 'center center',
-        icon: L.icon({
-            iconUrl: 'markers/data_petaPoint_27.svg',
-            iconSize: [19.0, 19.0]
-        }),
-                interactive: true,
-            }
-                    break;
-                case 'Rumah Pak Haryono':
-                    return {
-                pane: 'pane_data_petaPoint_27',
-        rotationAngle: 0.0,
-        rotationOrigin: 'center center',
-        icon: L.icon({
-            iconUrl: 'markers/data_petaPoint_27.svg',
-            iconSize: [19.0, 19.0]
-        }),
-                interactive: true,
-            }
-                    break;
-                case 'Selipan Padi':
-                    return {
-                pane: 'pane_data_petaPoint_27',
-        rotationAngle: 0.0,
-        rotationOrigin: 'center center',
-        icon: L.icon({
-            iconUrl: 'markers/data_petaPoint_27.svg',
-            iconSize: [19.759999999999998, 19.759999999999998]
-        }),
-                interactive: true,
-            }
-                    break;
-                case 'Lapangan':
-                    return {
-                pane: 'pane_data_petaPoint_27',
-        rotationAngle: 0.0,
-        rotationOrigin: 'center center',
-        icon: L.icon({
-            iconUrl: 'markers/data_petaPoint_27.svg',
-            iconSize: [19.0, 19.0]
-        }),
-                interactive: true,
-            }
-                    break;
-                case 'Sekolah':
-                    return {
-                pane: 'pane_data_petaPoint_27',
-        rotationAngle: 0.0,
-        rotationOrigin: 'center center',
-        icon: L.icon({
-            iconUrl: 'markers/data_petaPoint_27.svg',
-            iconSize: [19.0, 19.0]
-        }),
-                interactive: true,
-            }
-                    break;
-                case 'Selipan padi':
-                    return {
-                pane: 'pane_data_petaPoint_27',
-        rotationAngle: 0.0,
-        rotationOrigin: 'center center',
-        icon: L.icon({
-            iconUrl: 'markers/data_petaPoint_27.svg',
-            iconSize: [19.0, 19.0]
-        }),
-                interactive: true,
-            }
-                    break;
-                case 'Warung Makan':
-                    return {
-                pane: 'pane_data_petaPoint_27',
-        rotationAngle: 0.0,
-        rotationOrigin: 'center center',
-        icon: L.icon({
-            iconUrl: 'markers/data_petaPoint_27.svg',
-            iconSize: [19.0, 19.0]
-        }),
-                interactive: true,
-            }
-                    break;
-            }
+                rotationAngle: 0.0,
+                rotationOrigin: 'center center',
+                icon: L.icon({
+                    iconUrl: iconConfig.url,
+                    iconSize: [iconConfig.size, iconConfig.size]
+                }),
+                interactive: true
+            };
         }
         map.createPane('pane_data_petaPoint_27');
         map.getPane('pane_data_petaPoint_27').style.zIndex = 427;
