@@ -20,6 +20,24 @@
             padding: 0;
             margin: 0;
         }
+        .leaflet-control-search .search-tooltip {
+            max-height: 240px;
+            min-width: 240px;
+        }
+        .leaflet-control-search .search-tip {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 8px;
+        }
+        .leaflet-control-search .search-tip-badge {
+            font-size: 10px;
+            color: #555;
+            background: #e2e8f0;
+            border-radius: 3px;
+            padding: 1px 5px;
+        }
         </style>
         <title></title>
     </head>
@@ -3667,11 +3685,205 @@
               addLabel(layer, i);
               i++;
         });
+        var searchLayerConfigs = [
+            { layer: layer_data_petaPoint_27, category: 'Titik / POI', fields: ['Point'], keywords: 'titik poi lokasi fasilitas', minZoom: 16, maxZoom: 18 },
+            { layer: layer_data_petaNJ_26, category: 'Jalan / Sungai', fields: ['NamaJalan'], keywords: 'jalan sungai', minZoom: 15, maxZoom: 18 },
+            { layer: layer_data_petaJalanRT_24, category: 'Jalan RT', fields: ['JalanRT'], keywords: 'jalan rt', minZoom: 15, maxZoom: 18 },
+            { layer: layer_data_petaJalanRW_25, category: 'Jalan RW', fields: ['JalanRW'], keywords: 'jalan rw', minZoom: 15, maxZoom: 18 },
+            { layer: layer_data_petaPolygon_23, category: 'Area / RW', fields: ['Polygon'], keywords: 'area wilayah rw lahan', minZoom: 15, maxZoom: 18 },
+            { layer: layer_data_petaADMINISTRASIDESA_AR_25K_1, category: 'Desa', fields: ['NAMOBJ', 'WADMKD', 'WADMKC', 'WADMKK', 'WADMPR', 'REMARK'], keywords: 'desa kelurahan administrasi', minZoom: 13, maxZoom: 15 },
+            { layer: layer_data_petadesa_bakulanadministrasidesa_ar_25k_4, category: 'Desa', fields: ['NAMOBJ', 'WADMKD', 'WADMKC', 'WADMKK', 'WADMPR', 'REMARK'], keywords: 'desa kelurahan', minZoom: 13, maxZoom: 15, dedupeByTitle: true },
+            { layer: layer_data_petadesa_bokol2administrasidesa_ar_25k_5, category: 'Desa', fields: ['NAMOBJ', 'WADMKD', 'WADMKC', 'WADMKK', 'WADMPR', 'REMARK'], keywords: 'desa kelurahan', minZoom: 13, maxZoom: 15, dedupeByTitle: true },
+            { layer: layer_data_petadesa_gambarsariadministrasidesa_ar_25k_6, category: 'Desa', fields: ['NAMOBJ', 'WADMKD', 'WADMKC', 'WADMKK', 'WADMPR', 'REMARK'], keywords: 'desa kelurahan', minZoom: 13, maxZoom: 15, dedupeByTitle: true },
+            { layer: layer_data_petadesa_jetisadministrasidesa_ar_25k_7, category: 'Desa', fields: ['NAMOBJ', 'WADMKD', 'WADMKC', 'WADMKK', 'WADMPR', 'REMARK'], keywords: 'desa kelurahan', minZoom: 13, maxZoom: 15, dedupeByTitle: true },
+            { layer: layer_data_petadesa_kalialangadministrasidesa_ar_25k_8, category: 'Desa', fields: ['NAMOBJ', 'WADMKD', 'WADMKC', 'WADMKK', 'WADMPR', 'REMARK'], keywords: 'desa kelurahan', minZoom: 13, maxZoom: 15, dedupeByTitle: true },
+            { layer: layer_data_petadesa_karangkemiriadministrasidesa_ar_25k_9, category: 'Desa', fields: ['NAMOBJ', 'WADMKD', 'WADMKC', 'WADMKK', 'WADMPR', 'REMARK'], keywords: 'desa kelurahan', minZoom: 13, maxZoom: 15, dedupeByTitle: true },
+            { layer: layer_data_petadesa_kedungbendaadministrasidesa_ar_25k_10, category: 'Desa', fields: ['NAMOBJ', 'WADMKD', 'WADMKC', 'WADMKK', 'WADMPR', 'REMARK'], keywords: 'desa kelurahan', minZoom: 13, maxZoom: 15, dedupeByTitle: true },
+            { layer: layer_data_petadesa_kedunglegokadministrasidesa_ar_25k_11, category: 'Desa', fields: ['NAMOBJ', 'WADMKD', 'WADMKC', 'WADMKK', 'WADMPR', 'REMARK'], keywords: 'desa kelurahan', minZoom: 13, maxZoom: 15, dedupeByTitle: true },
+            { layer: layer_data_petadesa_kemangkonadministrasidesa_ar_25k_12, category: 'Desa', fields: ['NAMOBJ', 'WADMKD', 'WADMKC', 'WADMKK', 'WADMPR', 'REMARK'], keywords: 'desa kelurahan', minZoom: 13, maxZoom: 15, dedupeByTitle: true },
+            { layer: layer_data_petadesa_majasemadministrasidesa_ar_25k_13, category: 'Desa', fields: ['NAMOBJ', 'WADMKD', 'WADMKC', 'WADMKK', 'WADMPR', 'REMARK'], keywords: 'desa kelurahan', minZoom: 13, maxZoom: 15, dedupeByTitle: true },
+            { layer: layer_data_petadesa_majatengahadministrasidesa_ar_25k_14, category: 'Desa', fields: ['NAMOBJ', 'WADMKD', 'WADMKC', 'WADMKK', 'WADMPR', 'REMARK'], keywords: 'desa kelurahan', minZoom: 13, maxZoom: 15, dedupeByTitle: true },
+            { layer: layer_data_petadesa_muntangadministrasidesa_ar_25k_15, category: 'Desa', fields: ['NAMOBJ', 'WADMKD', 'WADMKC', 'WADMKK', 'WADMPR', 'REMARK'], keywords: 'desa kelurahan', minZoom: 13, maxZoom: 15, dedupeByTitle: true },
+            { layer: layer_data_petadesa_panicanadministrasidesa_ar_25k_16, category: 'Desa', fields: ['NAMOBJ', 'WADMKD', 'WADMKC', 'WADMKK', 'WADMPR', 'REMARK'], keywords: 'desa kelurahan', minZoom: 13, maxZoom: 15, dedupeByTitle: true },
+            { layer: layer_data_petadesa_pegandekanadministrasidesa_ar_25k_17, category: 'Desa', fields: ['NAMOBJ', 'WADMKD', 'WADMKC', 'WADMKK', 'WADMPR', 'REMARK'], keywords: 'desa kelurahan', minZoom: 13, maxZoom: 15, dedupeByTitle: true },
+            { layer: layer_data_petadesa_pelumutanadministrasidesa_ar_25k_18, category: 'Desa', fields: ['NAMOBJ', 'WADMKD', 'WADMKC', 'WADMKK', 'WADMPR', 'REMARK'], keywords: 'desa kelurahan', minZoom: 13, maxZoom: 15, dedupeByTitle: true },
+            { layer: layer_data_petadesa_senonadministrasidesa_ar_25k_19, category: 'Desa', fields: ['NAMOBJ', 'WADMKD', 'WADMKC', 'WADMKK', 'WADMPR', 'REMARK'], keywords: 'desa kelurahan', minZoom: 13, maxZoom: 15, dedupeByTitle: true },
+            { layer: layer_data_petadesa_Sumiliradministrasidesa_ar_25k_20, category: 'Desa', fields: ['NAMOBJ', 'WADMKD', 'WADMKC', 'WADMKK', 'WADMPR', 'REMARK'], keywords: 'desa kelurahan', minZoom: 13, maxZoom: 15, dedupeByTitle: true },
+            { layer: layer_data_petadesa_toyarekaadministrasidesa_ar_25k_21, category: 'Desa', fields: ['NAMOBJ', 'WADMKD', 'WADMKC', 'WADMKK', 'WADMPR', 'REMARK'], keywords: 'desa kelurahan', minZoom: 13, maxZoom: 15, dedupeByTitle: true },
+            { layer: layer_data_petaDesaKarangtengahadministrasidesa_ar_25k_22, category: 'Desa', fields: ['NAMOBJ', 'WADMKD', 'WADMKC', 'WADMKK', 'WADMPR', 'REMARK'], keywords: 'desa kelurahan', minZoom: 13, maxZoom: 15, dedupeByTitle: true },
+            { layer: layer_data_petabatas_kecamatan_kemangkon_3, category: 'Kecamatan', fields: ['NAMOBJ', 'WADMKC', 'WADMKK', 'WADMPR', 'REMARK', 'KDCPUM'], keywords: 'kecamatan batas wilayah', minZoom: 12, maxZoom: 14 },
+            { layer: layer_data_petabatas_kec_2, category: 'Kecamatan', fields: ['NAMOBJ', 'WADMKC', 'WADMKK', 'WADMPR', 'REMARK', 'KDCPUM'], keywords: 'kecamatan batas wilayah', minZoom: 12, maxZoom: 14, dedupeByTitle: true }
+        ];
+
+        function buildAllLayerSearchRecords() {
+            var rawEntries = [];
+            var nameCounts = {};
+            var seenAdminTitles = {};
+
+            searchLayerConfigs.forEach(function(cfg) {
+                if (!cfg.layer) return;
+                cfg.layer.eachLayer(function(sublayer) {
+                    if (!sublayer.feature || !sublayer.feature.properties) return;
+                    var props = sublayer.feature.properties;
+                    var primaryVal = '';
+                    for (var i = 0; i < cfg.fields.length; i++) {
+                        var v = props[cfg.fields[i]];
+                        if (v !== null && v !== undefined && String(v).trim() !== '') {
+                            primaryVal = String(v).trim();
+                            break;
+                        }
+                    }
+                    if (!primaryVal) return;
+
+                    var dedupeKey = cfg.category + '|' + primaryVal.toLowerCase();
+                    if (cfg.dedupeByTitle && seenAdminTitles[dedupeKey]) return;
+                    seenAdminTitles[dedupeKey] = true;
+
+                    var center = typeof sublayer.getLatLng === 'function'
+                        ? sublayer.getLatLng()
+                        : sublayer.getBounds().getCenter();
+                    if (!center) return;
+
+                    var attrTokens = [];
+                    Object.keys(props).forEach(function(k) {
+                        var val = props[k];
+                        if (val !== null && val !== undefined && String(val).trim() !== '') {
+                            var s = String(val).trim();
+                            attrTokens.push(s);
+                            var normalized = s.replace(/[._-]+/g, ' ').replace(/([a-zA-Z])(\d)/g, '$1 $2');
+                            if (normalized !== s) attrTokens.push(normalized);
+                        }
+                    });
+                    if (cfg.keywords) attrTokens.push(cfg.keywords);
+                    attrTokens.push(cfg.category);
+
+                    var baseTitle = primaryVal + ' (' + cfg.category + ')';
+                    nameCounts[baseTitle] = (nameCounts[baseTitle] || 0) + 1;
+
+                    rawEntries.push({
+                        baseTitle: baseTitle,
+                        primaryVal: primaryVal,
+                        category: cfg.category,
+                        fid: props.fid,
+                        center: center,
+                        sublayer: sublayer,
+                        parentLayer: cfg.layer,
+                        minZoom: cfg.minZoom,
+                        maxZoom: cfg.maxZoom,
+                        searchText: attrTokens.join(' ').toLowerCase()
+                    });
+                });
+            });
+
+            var records = {};
+            var seenIndex = {};
+            rawEntries.forEach(function(entry) {
+                var key = entry.baseTitle;
+                if (nameCounts[entry.baseTitle] > 1) {
+                    seenIndex[entry.baseTitle] = (seenIndex[entry.baseTitle] || 0) + 1;
+                    var suffix = entry.fid ? ('#' + entry.fid) : ('#' + seenIndex[entry.baseTitle]);
+                    key = entry.primaryVal + ' ' + suffix + ' (' + entry.category + ')';
+                    while (records.hasOwnProperty(key)) {
+                        seenIndex[entry.baseTitle] += 1;
+                        key = entry.primaryVal + ' #' + seenIndex[entry.baseTitle] + ' (' + entry.category + ')';
+                    }
+                }
+                var latlng = L.latLng(entry.center.lat, entry.center.lng);
+                latlng.layer = entry.sublayer;
+                latlng.parentLayer = entry.parentLayer;
+                latlng.primaryVal = entry.primaryVal;
+                latlng.category = entry.category;
+                latlng.minZoom = entry.minZoom;
+                latlng.maxZoom = entry.maxZoom;
+                latlng.searchText = (key + ' ' + entry.searchText).toLowerCase();
+                records[key] = latlng;
+            });
+            return records;
+        }
+
+        var cachedSearchRecords = null;
+        function getAllLayerSearchRecords() {
+            if (!cachedSearchRecords) {
+                cachedSearchRecords = buildAllLayerSearchRecords();
+            }
+            return cachedSearchRecords;
+        }
+
+        function escapeSearchHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
         map.addControl(new L.Control.Search({
-            layer: layer_data_petaADMINISTRASIDESA_AR_25K_1,
             initial: false,
+            casesensitive: false,
+            autoType: false,
+            minLength: 1,
+            tooltipLimit: 25,
             hideMarkerOnCollapse: true,
-            propertyName: 'NAMOBJ'}));
+            textPlaceholder: 'Cari desa, tempat, jalan, RW/RT...',
+            textErr: 'Lokasi tidak ditemukan',
+            textCancel: 'Batal',
+            sourceData: function(text, callResponse) {
+                callResponse(getAllLayerSearchRecords());
+            },
+            formatData: function(records) {
+                return records;
+            },
+            filterData: function(text, records) {
+                var q = String(text || '').trim().toLowerCase().replace(/[._-]+/g, ' ');
+                if (!q) return {};
+                var tokens = q.split(/\s+/);
+                var filtered = {};
+                Object.keys(records).forEach(function(key) {
+                    var hay = records[key].searchText || key.toLowerCase();
+                    var matched = tokens.every(function(tok) {
+                        return hay.indexOf(tok) !== -1;
+                    });
+                    if (matched) {
+                        filtered[key] = records[key];
+                    }
+                });
+                return filtered;
+            },
+            buildTip: function(text, val) {
+                var badge = val && val.category ? val.category : '';
+                var label = badge ? text.replace(' (' + badge + ')', '') : text;
+                return '<li><span>' + escapeSearchHtml(label) + '</span>' +
+                    (badge ? '<span class="search-tip-badge">' + escapeSearchHtml(badge) + '</span>' : '') +
+                    '</li>';
+            },
+            moveToLocation: function(latlng, title, mapInstance) {
+                var targetLayer = latlng.layer;
+                var openFoundPopup = function() {
+                    if (latlng.parentLayer && !mapInstance.hasLayer(latlng.parentLayer)) {
+                        mapInstance.addLayer(latlng.parentLayer);
+                    }
+                    if (targetLayer && typeof targetLayer.openPopup === 'function') {
+                        targetLayer.openPopup();
+                    }
+                };
+                if (targetLayer && typeof targetLayer.getBounds === 'function') {
+                    mapInstance.once('moveend', openFoundPopup);
+                    mapInstance.fitBounds(targetLayer.getBounds(), {
+                        maxZoom: latlng.maxZoom || 17,
+                        padding: [40, 40]
+                    });
+                } else {
+                    var targetZoom = Math.min(Math.max(mapInstance.getZoom(), latlng.minZoom || 17), latlng.maxZoom || 18);
+                    var sameCenter = mapInstance.getCenter().distanceTo(latlng) < 1;
+                    if (sameCenter && mapInstance.getZoom() === targetZoom) {
+                        openFoundPopup();
+                    } else {
+                        mapInstance.once('moveend', openFoundPopup);
+                        mapInstance.setView(latlng, targetZoom);
+                    }
+                }
+            }
+        }));
         if (typeof url === 'undefined') {
             document.getElementsByClassName('search-button')[0].className += ' fa fa-binoculars';
         } else {
