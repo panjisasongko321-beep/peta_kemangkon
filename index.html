@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
     <head>
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -7,46 +7,49 @@
         <meta name="mobile-web-app-capable" content="yes">
         <meta name="apple-mobile-web-app-capable" content="yes">
         <link rel="stylesheet" href="css/leaflet.css">
-        <link rel="stylesheet" href="css/L.Control.Layers.Tree.css">
         <link rel="stylesheet" href="css/qgis2web.css">
         <link rel="stylesheet" href="css/fontawesome-all.min.css">
         <link rel="stylesheet" href="css/leaflet-search.css">
         <link rel="stylesheet" href="css/leaflet.photon.css">
         <link rel="stylesheet" href="./custom_code/custom.css">
-        <style>
-        html, body, #map {
-            width: 100%;
-            height: 100%;
-            padding: 0;
-            margin: 0;
-        }
-        .leaflet-control-search .search-tooltip {
-            max-height: 240px;
-            min-width: 240px;
-        }
-        .leaflet-control-search .search-tip {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            padding: 4px 8px;
-        }
-        .leaflet-control-search .search-tip-badge {
-            font-size: 10px;
-            color: #555;
-            background: #e2e8f0;
-            border-radius: 3px;
-            padding: 1px 5px;
-        }
-        </style>
-        <title></title>
+        <title>Peta Wilayah Kecamatan Kemangkon &amp; Desa Karangtengah</title>
     </head>
     <body>
-        <div id="map">
+        <div id="app-shell">
+            <header id="map-header">
+                <div class="header-brand">
+                    <div class="header-icon" aria-hidden="true">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <div class="header-titles">
+                        <h1 class="header-title">Peta Wilayah Kecamatan Kemangkon</h1>
+                        <p class="header-subtitle">Desa Karangtengah &amp; Sekitarnya &bull; Kab. Purbalingga</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button type="button" id="btn-reset-view" class="header-btn" title="Kembali ke tampilan awal peta">
+                        <i class="fas fa-compress-arrows-alt"></i>
+                        <span>Reset Peta</span>
+                    </button>
+                    <button type="button" id="btn-toggle-legend" class="header-btn header-btn-primary" title="Tampilkan atau sembunyikan legenda peta" aria-expanded="false">
+                        <i class="fas fa-list-ul"></i>
+                        <span>Legenda</span>
+                    </button>
+                </div>
+            </header>
+            <div id="map-stage">
+                <div id="map"></div>
+                <aside id="map-legend-panel" class="map-legend-panel" aria-hidden="true">
+                    <div class="legend-header">
+                        <span class="legend-heading"><i class="fas fa-layer-group"></i> Legenda Peta</span>
+                        <button type="button" id="btn-close-legend" class="legend-close" title="Tutup legenda" aria-label="Tutup legenda">&times;</button>
+                    </div>
+                    <div id="legend-body" class="legend-body"></div>
+                </aside>
+            </div>
         </div>
         <script src="js/qgis2web_expressions.js"></script>
         <script src="js/leaflet.js"></script>
-        <script src="js/L.Control.Layers.Tree.min.js"></script>
         <script src="js/leaflet.rotatedMarker.js"></script>
         <script src="js/leaflet.pattern.js"></script>
         <script src="js/leaflet-hash.js"></script>
@@ -3462,98 +3465,36 @@
         });
         bounds_group.addLayer(layer_data_petaPoint_27);
         map.addLayer(layer_data_petaPoint_27);
-        map.on("zoomend", function(e) {
-            if (map.getZoom() <= 19 && map.getZoom() >= 8) {
-                map.addLayer(layer_data_petadesa_gambarsariadministrasidesa_ar_25k_6);
-            } else if (map.getZoom() > 19 || map.getZoom() < 8) {
-                map.removeLayer(layer_data_petadesa_gambarsariadministrasidesa_ar_25k_6);
-            }
-            if (map.getZoom() <= 19 && map.getZoom() >= 8) {
-                map.addLayer(layer_data_petadesa_kalialangadministrasidesa_ar_25k_8);
-            } else if (map.getZoom() > 19 || map.getZoom() < 8) {
-                map.removeLayer(layer_data_petadesa_kalialangadministrasidesa_ar_25k_8);
-            }
-            if (map.getZoom() <= 19 && map.getZoom() >= 8) {
-                map.addLayer(layer_data_petadesa_muntangadministrasidesa_ar_25k_15);
-            } else if (map.getZoom() > 19 || map.getZoom() < 8) {
-                map.removeLayer(layer_data_petadesa_muntangadministrasidesa_ar_25k_15);
-            }
-            if (map.getZoom() <= 19 && map.getZoom() >= 8) {
-                map.addLayer(layer_data_petadesa_Sumiliradministrasidesa_ar_25k_20);
-            } else if (map.getZoom() > 19 || map.getZoom() < 8) {
-                map.removeLayer(layer_data_petadesa_Sumiliradministrasidesa_ar_25k_20);
-            }
-            if (map.getZoom() <= 19 && map.getZoom() >= 8) {
-                map.addLayer(layer_data_petaDesaKarangtengahadministrasidesa_ar_25k_22);
-            } else if (map.getZoom() > 19 || map.getZoom() < 8) {
-                map.removeLayer(layer_data_petaDesaKarangtengahadministrasidesa_ar_25k_22);
-            }
-            if (map.getZoom() <= 18 && map.getZoom() >= 9) {
-                map.addLayer(layer_data_petaPolygon_23);
-            } else if (map.getZoom() > 18 || map.getZoom() < 9) {
-                map.removeLayer(layer_data_petaPolygon_23);
-            }
-            if (map.getZoom() <= 19 && map.getZoom() >= 14) {
-                map.addLayer(layer_data_petaJalanRT_24);
-            } else if (map.getZoom() > 19 || map.getZoom() < 14) {
-                map.removeLayer(layer_data_petaJalanRT_24);
-            }
-            if (map.getZoom() <= 18 && map.getZoom() >= 14) {
-                map.addLayer(layer_data_petaNJ_26);
-            } else if (map.getZoom() > 18 || map.getZoom() < 14) {
-                map.removeLayer(layer_data_petaNJ_26);
-            }
-            if (map.getZoom() <= 18 && map.getZoom() >= 10) {
-                map.addLayer(layer_data_petaPoint_27);
-            } else if (map.getZoom() > 18 || map.getZoom() < 10) {
-                map.removeLayer(layer_data_petaPoint_27);
-            }
-        });
-            if (map.getZoom() <= 19 && map.getZoom() >= 8) {
-                map.addLayer(layer_data_petadesa_gambarsariadministrasidesa_ar_25k_6);
-            } else if (map.getZoom() > 19 || map.getZoom() < 8) {
-                map.removeLayer(layer_data_petadesa_gambarsariadministrasidesa_ar_25k_6);
-            }
-            if (map.getZoom() <= 19 && map.getZoom() >= 8) {
-                map.addLayer(layer_data_petadesa_kalialangadministrasidesa_ar_25k_8);
-            } else if (map.getZoom() > 19 || map.getZoom() < 8) {
-                map.removeLayer(layer_data_petadesa_kalialangadministrasidesa_ar_25k_8);
-            }
-            if (map.getZoom() <= 19 && map.getZoom() >= 8) {
-                map.addLayer(layer_data_petadesa_muntangadministrasidesa_ar_25k_15);
-            } else if (map.getZoom() > 19 || map.getZoom() < 8) {
-                map.removeLayer(layer_data_petadesa_muntangadministrasidesa_ar_25k_15);
-            }
-            if (map.getZoom() <= 19 && map.getZoom() >= 8) {
-                map.addLayer(layer_data_petadesa_Sumiliradministrasidesa_ar_25k_20);
-            } else if (map.getZoom() > 19 || map.getZoom() < 8) {
-                map.removeLayer(layer_data_petadesa_Sumiliradministrasidesa_ar_25k_20);
-            }
-            if (map.getZoom() <= 19 && map.getZoom() >= 8) {
-                map.addLayer(layer_data_petaDesaKarangtengahadministrasidesa_ar_25k_22);
-            } else if (map.getZoom() > 19 || map.getZoom() < 8) {
-                map.removeLayer(layer_data_petaDesaKarangtengahadministrasidesa_ar_25k_22);
-            }
-            if (map.getZoom() <= 18 && map.getZoom() >= 9) {
-                map.addLayer(layer_data_petaPolygon_23);
-            } else if (map.getZoom() > 18 || map.getZoom() < 9) {
-                map.removeLayer(layer_data_petaPolygon_23);
-            }
-            if (map.getZoom() <= 19 && map.getZoom() >= 14) {
-                map.addLayer(layer_data_petaJalanRT_24);
-            } else if (map.getZoom() > 19 || map.getZoom() < 14) {
-                map.removeLayer(layer_data_petaJalanRT_24);
-            }
-            if (map.getZoom() <= 18 && map.getZoom() >= 14) {
-                map.addLayer(layer_data_petaNJ_26);
-            } else if (map.getZoom() > 18 || map.getZoom() < 14) {
-                map.removeLayer(layer_data_petaNJ_26);
-            }
-            if (map.getZoom() <= 18 && map.getZoom() >= 10) {
-                map.addLayer(layer_data_petaPoint_27);
-            } else if (map.getZoom() > 18 || map.getZoom() < 10) {
-                map.removeLayer(layer_data_petaPoint_27);
-            }
+        var zoomVisibilityRules = [
+            { layer: layer_data_petadesa_gambarsariadministrasidesa_ar_25k_6, min: 8, max: 19 },
+            { layer: layer_data_petadesa_kalialangadministrasidesa_ar_25k_8, min: 8, max: 19 },
+            { layer: layer_data_petadesa_muntangadministrasidesa_ar_25k_15, min: 8, max: 19 },
+            { layer: layer_data_petadesa_Sumiliradministrasidesa_ar_25k_20, min: 8, max: 19 },
+            { layer: layer_data_petaDesaKarangtengahadministrasidesa_ar_25k_22, min: 8, max: 19 },
+            { layer: layer_data_petaPolygon_23, min: 9, max: 18 },
+            { layer: layer_data_petaJalanRT_24, min: 14, max: 19 },
+            { layer: layer_data_petaNJ_26, min: 14, max: 18 },
+            { layer: layer_data_petaPoint_27, min: 10, max: 18 }
+        ];
+        function syncZoomVisibleLayers() {
+            var z = map.getZoom();
+            zoomVisibilityRules.forEach(function(rule) {
+                var shouldShow = z <= rule.max && z >= rule.min && !rule.layer._userHidden;
+                rule.layer._autoZoomToggle = true;
+                if (shouldShow) {
+                    if (!map.hasLayer(rule.layer)) {
+                        map.addLayer(rule.layer);
+                    }
+                } else {
+                    if (map.hasLayer(rule.layer)) {
+                        map.removeLayer(rule.layer);
+                    }
+                }
+                rule.layer._autoZoomToggle = false;
+            });
+        }
+        map.on("zoomend", syncZoomVisibleLayers);
+        syncZoomVisibleLayers();
         setBounds();
         var i = 0;
         layer_data_petadesa_gambarsariadministrasidesa_ar_25k_6.eachLayer(function(layer) {

@@ -24,8 +24,8 @@
             margin: 0 0 5px;
         }
         .leaflet-container {
-            background: #fff;
-            padding-right: 10px;
+            background: #e2e8f0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
         }
         .leaflet-popup-scrolled {
             border-bottom: unset!important;
@@ -62,16 +62,15 @@
             border: 0px;
         }
         .fa, .leaflet-container, a {
-            color: #444444 !important;
+            color: #1e293b;
         }
         .leaflet-control-zoom-in, .leaflet-control-zoom-out,
         .leaflet-control-locate a,
         .leaflet-touch .leaflet-control-geocoder-icon,
         .leaflet-control-search .search-button,
-         .leaflet-control-measure {
-            background-color: #f8f8f8 !important;
-            border-radius: 0px !important;
-            color: #444444 !important;
+        .leaflet-control-measure {
+            background-color: rgba(255, 255, 255, 0.96) !important;
+            color: #1e293b !important;
         }
         .abstract {
             font: bold 18px 'Lucida Console', Monaco, monospace;
@@ -93,14 +92,14 @@
             max-width: 40%;
         }
         .leaflet-control {
-            box-shadow: 0 3px 14px rgba(0, 0, 0, 0.4)!important;
-            border-radius: 4px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12) !important;
+            border-radius: 10px;
         }
         .leaflet-touch .leaflet-control-layers,
         .leaflet-touch .leaflet-bar,
         .leaflet-control-search,
         .leaflet-control-measure {
-            border: 3px solid rgba(255,255,255,.4) !important;
+            border: 1px solid rgba(15, 23, 42, 0.12) !important;
         }
         .leaflet-control-attribution a {
             color: #0078A8 !important;
@@ -111,11 +110,12 @@
             color: black !important;
         }
         .leaflet-control-search .search-button {
-            width: 30px !important;
-            height: 30px !important;
-            font-size: 13px !important;
+            width: 34px !important;
+            height: 34px !important;
+            font-size: 14px !important;
             text-align: center !important;
             cursor: pointer;
+            border-radius: 10px !important;
         }
         .search-button.fa.fa-binoculars{
             display: flex;
@@ -123,15 +123,15 @@
             align-items: center;
         }
         .leaflet-control-measure .leaflet-control {
-            width: 30px !important;
-            height: 30px !important;
+            width: 34px !important;
+            height: 34px !important;
         }
         .leaflet-container .leaflet-control-search{
-            background: none !important;
+            background: rgba(255, 255, 255, 0.96) !important;
         }
         .leaflet-control-search .search-input {
-            margin: 0px 0px 0px 0px !important;
-            height: 30px !important;
+            margin: 0 !important;
+            height: 34px !important;
         }
         .leaflet-control-measure {
             background: none!important;
@@ -155,17 +155,18 @@
             text-indent: 0%;
         }
         .leaflet-control-layers {
-			padding: 2px;
-			display: flex;
-			flex-direction: column;
-			align-items: flex-end;
-            background-color: #f8f8f8 !important;
-            color: #444444 !important;
-
-		}
+            padding: 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            background-color: rgba(255, 255, 255, 0.96) !important;
+            color: #1e293b !important;
+            border-radius: 10px !important;
+        }
         .leaflet-control-layers-expanded {
-			padding-left: 6px;
-		}	
+            padding: 10px 12px !important;
+            align-items: stretch;
+        }
         .leaflet-control-layers-expanded .leaflet-control-layers-toggle {
             display: block;
             background-image: none;

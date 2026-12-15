@@ -1,1 +1,622 @@
-/* qgis2web custom CSS. Loaded after the generated map styles. */
+/* Modern UI styling for Peta Wilayah Kecamatan Kemangkon */
+
+:root {
+    --map-accent: #0f766e;
+    --map-accent-hover: #0d9488;
+    --map-accent-soft: #f0fdfa;
+    --map-accent-border: #99f6e4;
+    --map-text: #0f172a;
+    --map-text-muted: #475569;
+    --map-surface: rgba(255, 255, 255, 0.96);
+    --map-border: rgba(15, 23, 42, 0.12);
+    --map-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--map-text);
+    background: #f1f5f9;
+}
+
+#app-shell {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+}
+
+/* Header Bar */
+#map-header {
+    position: relative;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.header-icon {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+    color: #ffffff;
+    font-size: 16px;
+    box-shadow: 0 3px 8px rgba(15, 118, 110, 0.28);
+}
+
+.header-icon .fas {
+    color: #ffffff !important;
+}
+
+.header-titles {
+    min-width: 0;
+}
+
+.header-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--map-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.header-subtitle {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--map-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.header-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--map-text);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.header-btn:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
+}
+
+.header-btn:active {
+    transform: translateY(1px);
+}
+
+.header-btn .fas {
+    color: inherit !important;
+    font-size: 12px;
+}
+
+.header-btn-primary {
+    background: var(--map-accent);
+    border-color: var(--map-accent);
+    color: #ffffff;
+}
+
+.header-btn-primary:hover {
+    background: var(--map-accent-hover);
+    border-color: var(--map-accent-hover);
+}
+
+/* Map Stage */
+#map-stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+}
+
+/* Zoom & Bar Controls */
+.leaflet-bar {
+    border: 1px solid var(--map-border) !important;
+    border-radius: 10px !important;
+    overflow: hidden;
+    background: var(--map-surface);
+    backdrop-filter: blur(8px);
+}
+
+.leaflet-bar a {
+    width: 34px !important;
+    height: 34px !important;
+    line-height: 34px !important;
+    font-size: 15px !important;
+    font-weight: 600;
+    color: var(--map-text) !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    transition: background-color 0.15s ease;
+}
+
+.leaflet-bar a:last-child {
+    border-bottom: none !important;
+}
+
+.leaflet-bar a:hover {
+    background-color: #f1f5f9 !important;
+    color: var(--map-accent) !important;
+}
+
+/* Search Control */
+.leaflet-control-search {
+    border: 1px solid var(--map-border) !important;
+    border-radius: 10px !important;
+    background: var(--map-surface) !important;
+    backdrop-filter: blur(8px);
+    overflow: visible;
+}
+
+.leaflet-control-search.search-exp {
+    display: flex;
+    align-items: center;
+    background: #ffffff !important;
+    padding-left: 4px;
+    box-shadow: var(--map-shadow) !important;
+}
+
+.leaflet-control-search .search-input {
+    height: 34px !important;
+    padding: 0 26px 0 8px !important;
+    border: none !important;
+    outline: none;
+    background: transparent !important;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--map-text);
+    max-width: calc(100vw - 110px) !important;
+}
+
+.leaflet-control-search .search-button {
+    border-radius: 9px !important;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.leaflet-control-search .search-button:hover {
+    background-color: var(--map-accent-soft) !important;
+    color: var(--map-accent) !important;
+}
+
+.leaflet-control-search .search-cancel {
+    right: 38px;
+    top: 8px;
+}
+
+.leaflet-control-search .search-tooltip {
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 260px;
+    max-width: min(360px, calc(100vw - 32px));
+    max-height: 250px;
+    margin: 0;
+    padding: 4px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: var(--map-shadow);
+}
+
+.leaflet-control-search .search-tip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 2px 0;
+    padding: 7px 10px;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--map-text);
+    font-size: 12.5px;
+    transition: background-color 0.12s ease;
+}
+
+.leaflet-control-search .search-tip-select,
+.leaflet-control-search .search-tip:hover {
+    background: var(--map-accent-soft);
+    color: var(--map-accent);
+}
+
+.leaflet-control-search .search-tip-badge {
+    flex-shrink: 0;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--map-accent);
+    background: #ccfbf1;
+    border-radius: 999px;
+    padding: 2px 8px;
+}
+
+.leaflet-control-search .search-alert {
+    margin: 4px 8px 6px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 12px;
+}
+
+/* Layer Control */
+.leaflet-control-layers {
+    border: 1px solid var(--map-border) !important;
+    border-radius: 10px !important;
+    background: var(--map-surface) !important;
+    backdrop-filter: blur(8px);
+    box-shadow: var(--map-shadow) !important;
+}
+
+.leaflet-control-layers-toggle {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 8px;
+}
+
+.leaflet-control-layers-expanded {
+    min-width: 220px;
+    max-width: min(290px, calc(100vw - 32px));
+    max-height: 55vh;
+    overflow-y: auto;
+    padding: 10px 12px !important;
+    font-size: 12.5px;
+    color: var(--map-text) !important;
+}
+
+.leaflet-control-layers-expanded .leaflet-control-layers-toggle {
+    width: 24px !important;
+    height: 24px !important;
+    margin-bottom: 4px;
+    border-radius: 6px;
+}
+
+.leaflet-control-layers-expanded .leaflet-control-layers-toggle:hover {
+    background: #f1f5f9;
+}
+
+.leaflet-control-layers label {
+    display: flex;
+    align-items: center;
+    padding: 3px 2px;
+    margin: 0;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.leaflet-control-layers label:hover {
+    background: #f8fafc;
+}
+
+.leaflet-control-layers label > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.leaflet-control-layers-selector {
+    margin-right: 6px;
+    accent-color: var(--map-accent);
+    cursor: pointer;
+}
+
+.leaflet-control-layers-separator {
+    margin: 6px 0;
+    border-top: 1px solid #e2e8f0;
+}
+
+.layer-control-swatch {
+    width: 15px;
+    height: 15px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* Modern Popup */
+.leaflet-popup-content-wrapper {
+    padding: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.leaflet-popup-tip {
+    background: #ffffff;
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14);
+}
+
+.leaflet-popup-content {
+    margin: 0;
+    min-width: 190px;
+    max-width: min(320px, 80vw) !important;
+    max-height: 60vh !important;
+    overflow-y: auto;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--map-text);
+}
+
+.leaflet-popup-content table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.leaflet-popup-content tr {
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.leaflet-popup-content tr:last-child {
+    border-bottom: none;
+}
+
+.leaflet-popup-content th,
+.leaflet-popup-content td {
+    padding: 8px 14px;
+    text-align: left;
+    vertical-align: top;
+    word-break: break-word;
+}
+
+.leaflet-popup-content tr:first-child td,
+.leaflet-popup-content tr:first-child th {
+    background: var(--map-accent-soft);
+    color: var(--map-accent);
+    font-weight: 700;
+    font-size: 13.5px;
+    padding: 10px 30px 10px 14px;
+    border-bottom: 1px solid var(--map-accent-border);
+}
+
+.leaflet-popup-content .popup-empty-row {
+    display: none;
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+    top: 7px;
+    right: 7px;
+    width: 24px;
+    height: 24px;
+    line-height: 22px;
+    padding: 0;
+    border-radius: 999px;
+    color: var(--map-text-muted) !important;
+    font-size: 17px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.8);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.leaflet-container a.leaflet-popup-close-button:hover {
+    background: #e2e8f0;
+    color: var(--map-text) !important;
+}
+
+/* Scale & Attribution */
+.leaflet-control-scale-line {
+    background: rgba(255, 255, 255, 0.9) !important;
+    border: 1.5px solid #334155 !important;
+    border-top: none !important;
+    border-radius: 0 0 4px 4px;
+    color: #0f172a !important;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 1px 6px;
+}
+
+.leaflet-control-attribution {
+    background: rgba(255, 255, 255, 0.86) !important;
+    backdrop-filter: blur(4px);
+    border-radius: 8px 0 0 0;
+    padding: 2px 8px !important;
+    font-size: 11px;
+    color: var(--map-text-muted) !important;
+}
+
+.leaflet-control-attribution a {
+    color: var(--map-accent) !important;
+}
+
+/* Legend Panel */
+.map-legend-panel {
+    position: absolute;
+    right: 12px;
+    bottom: 28px;
+    z-index: 1000;
+    width: 280px;
+    max-width: calc(100vw - 24px);
+    max-height: min(62vh, 460px);
+    display: none;
+    flex-direction: column;
+    background: var(--map-surface);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--map-border);
+    border-radius: 12px;
+    box-shadow: var(--map-shadow);
+    overflow: hidden;
+}
+
+.map-legend-panel.is-open {
+    display: flex;
+}
+
+.legend-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: var(--map-accent-soft);
+    border-bottom: 1px solid var(--map-accent-border);
+}
+
+.legend-heading {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--map-accent);
+}
+
+.legend-heading .fas {
+    color: var(--map-accent) !important;
+}
+
+.legend-close {
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--map-text-muted);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.legend-close:hover {
+    background: rgba(15, 118, 110, 0.12);
+    color: var(--map-text);
+}
+
+.legend-body {
+    padding: 10px 14px 12px;
+    overflow-y: auto;
+    font-size: 12px;
+}
+
+.legend-section {
+    margin-bottom: 12px;
+}
+
+.legend-section:last-child {
+    margin-bottom: 0;
+}
+
+.legend-section-title {
+    margin: 0 0 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--map-text-muted);
+}
+
+.legend-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 8px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+}
+
+.legend-item img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.legend-item span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--map-text);
+}
+
+.legend-note {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 11px;
+    color: var(--map-text-muted);
+    line-height: 1.4;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+    #map-header {
+        padding: 8px 12px;
+    }
+
+    .header-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+        border-radius: 8px;
+    }
+
+    .header-title {
+        font-size: 14px;
+    }
+
+    .header-subtitle {
+        display: none;
+    }
+
+    .header-btn {
+        height: 32px;
+        padding: 0 10px;
+        font-size: 12px;
+    }
+
+    #btn-reset-view span {
+        display: none;
+    }
+
+    .map-legend-panel {
+        right: 10px;
+        bottom: 24px;
+        width: calc(100vw - 20px);
+        max-height: 52vh;
+    }
+}
