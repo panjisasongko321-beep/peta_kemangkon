@@ -12,41 +12,65 @@
         <link rel="stylesheet" href="css/leaflet-search.css">
         <link rel="stylesheet" href="css/leaflet.photon.css">
         <link rel="stylesheet" href="./custom_code/custom.css">
-        <title>Peta Wilayah Kecamatan Kemangkon &amp; Desa Karangtengah</title>
+        <title>Portal WebGIS &amp; Profil Wilayah Kecamatan Kemangkon</title>
     </head>
     <body>
-        <div id="app-shell">
-            <header id="map-header">
+        <div id="app-shell" class="sidebar-open">
+            <div id="map"></div>
+
+            <header id="map-header" role="banner">
                 <div class="header-brand">
                     <div class="header-icon" aria-hidden="true">
-                        <i class="fas fa-map-marked-alt"></i>
+                        <i class="fas fa-map-marker-alt"></i>
                     </div>
                     <div class="header-titles">
-                        <h1 class="header-title">Peta Wilayah Kecamatan Kemangkon</h1>
-                        <p class="header-subtitle">Desa Karangtengah &amp; Sekitarnya &bull; Kab. Purbalingga</p>
+                        <h1 class="header-title">Kecamatan Kemangkon</h1>
+                        <p class="header-subtitle">WebGIS &amp; Profil Wilayah &bull; Kab. Purbalingga</p>
                     </div>
                 </div>
                 <div class="header-actions">
-                    <button type="button" id="btn-reset-view" class="header-btn" title="Kembali ke tampilan awal peta">
-                        <i class="fas fa-compress-arrows-alt"></i>
-                        <span>Reset Peta</span>
+                    <button type="button" id="btn-toggle-sidebar" class="header-btn header-btn-active" title="Buka atau tutup panel profil wilayah" aria-controls="portal-sidebar" aria-expanded="true">
+                        <i class="fas fa-bars"></i>
+                        <span>Profil</span>
                     </button>
-                    <button type="button" id="btn-toggle-legend" class="header-btn header-btn-primary" title="Tampilkan atau sembunyikan legenda peta" aria-expanded="false">
+                    <button type="button" id="btn-reset-view" class="header-btn" title="Kembali ke tampilan awal Kecamatan Kemangkon">
+                        <i class="fas fa-crosshairs"></i>
+                        <span>Reset</span>
+                    </button>
+                    <button type="button" id="btn-toggle-legend" class="header-btn header-btn-primary" title="Buka tab legenda peta" aria-expanded="false">
                         <i class="fas fa-list-ul"></i>
                         <span>Legenda</span>
                     </button>
                 </div>
             </header>
-            <div id="map-stage">
-                <div id="map"></div>
-                <aside id="map-legend-panel" class="map-legend-panel" aria-hidden="true">
-                    <div class="legend-header">
-                        <span class="legend-heading"><i class="fas fa-layer-group"></i> Legenda Peta</span>
-                        <button type="button" id="btn-close-legend" class="legend-close" title="Tutup legenda" aria-label="Tutup legenda">&times;</button>
+
+            <div id="sidebar-backdrop" aria-hidden="true"></div>
+
+            <aside id="portal-sidebar" aria-label="Profil Wilayah dan Kontrol Peta">
+                <div class="sidebar-top">
+                    <div class="sidebar-tabs" role="tablist" aria-label="Navigasi Panel">
+                        <button type="button" class="sidebar-tab is-active" role="tab" id="tab-btn-profil" data-tab="profil" aria-controls="tab-profil" aria-selected="true">
+                            <i class="fas fa-compass"></i>
+                            <span>Profil</span>
+                        </button>
+                        <button type="button" class="sidebar-tab" role="tab" id="tab-btn-layers" data-tab="layers" aria-controls="tab-layers" aria-selected="false">
+                            <i class="fas fa-clone"></i>
+                            <span>Layer</span>
+                        </button>
+                        <button type="button" class="sidebar-tab" role="tab" id="tab-btn-legend" data-tab="legend" aria-controls="tab-legend" aria-selected="false">
+                            <i class="fas fa-th-list"></i>
+                            <span>Legenda</span>
+                        </button>
                     </div>
-                    <div id="legend-body" class="legend-body"></div>
-                </aside>
-            </div>
+                    <button type="button" id="btn-close-sidebar" class="sidebar-close-btn" title="Tutup panel" aria-label="Tutup panel">&times;</button>
+                </div>
+
+                <div class="sidebar-body">
+                    <section id="tab-profil" class="sidebar-panel is-active" role="tabpanel" aria-labelledby="tab-btn-profil"></section>
+                    <section id="tab-layers" class="sidebar-panel" role="tabpanel" aria-labelledby="tab-btn-layers"></section>
+                    <section id="tab-legend" class="sidebar-panel" role="tabpanel" aria-labelledby="tab-btn-legend"></section>
+                </div>
+            </aside>
         </div>
         <script src="js/qgis2web_expressions.js"></script>
         <script src="js/leaflet.js"></script>
@@ -86,6 +110,14 @@
         <script src="data/data_petaJalanRW_25.js"></script>
         <script src="data/data_petaNJ_26.js"></script>
         <script src="data/data_petaPoint_27.js"></script>
+        <!-- Layer HOTOSM / Hasil Clip (Desa Karangtengah & Desa Muntang) -->
+        <script src="data/areaKarangtengah_line_8.js"></script>
+        <script src="data/areaKarangtengah_point_9.js"></script>
+        <script src="data/areaKarangtengah_poly_10.js"></script>
+        <script src="data/areaMuntang_line_11.js"></script>
+        <script src="data/areaMuntang_point_12.js"></script>
+        <script src="data/areaMuntang_poly_13.js"></script>
+        <!-- Catatan: Desa*_2..6.js, data_petaPolygon_7.js, dan data_petabatas_kec_1.js adalah salinan duplikat identik sehingga tidak dimuat ganda. -->
         <script>
         var map = L.map('map', {
             zoomControl:false, maxZoom:28, minZoom:1
@@ -3494,6 +3526,8 @@
             });
         }
         map.on("zoomend", syncZoomVisibleLayers);
+        window.zoomVisibilityRules = zoomVisibilityRules;
+        window.syncZoomVisibleLayers = syncZoomVisibleLayers;
         syncZoomVisibleLayers();
         setBounds();
         var i = 0;
@@ -3743,6 +3777,10 @@
         }
 
         var cachedSearchRecords = null;
+        window.searchLayerConfigs = searchLayerConfigs;
+        window.resetSearchCache = function() {
+            cachedSearchRecords = null;
+        };
         function getAllLayerSearchRecords() {
             if (!cachedSearchRecords) {
                 cachedSearchRecords = buildAllLayerSearchRecords();
